@@ -12,7 +12,7 @@ if(ko){
  $('#locale').lang='en'
  $('#locale').href='?lang=en'
  $('#desktop').textContent='데스크톱 앱 ↗'
- $('#method').textContent='모델과 양자화, 평가 모드, 요청 방식과 동시 실행 수, 채점기 버전별로 집계합니다. 정답률은 각 기록의 200문항을 합산하고, 토큰은 실행별 평균, 속도와 시간은 중앙값으로 표시합니다. 이전 기록은 별도 집계합니다.'
+ $('#method').textContent='모델 통합 정답률은 주 가중치의 최고 비트가 같은 200문항 기록의 평균입니다. 양자화별 보기에서는 개별 팩을 확인할 수 있습니다.'
  $('#privacy').textContent='집계 방식 및 공개 범위 ↗'
 }
 
@@ -100,7 +100,7 @@ function openBoard(entries,valid){
     b.cells[i].setAttribute('aria-current','true')
    }
    b.result.className=a?.status||''
-   b.result.textContent=a?verdicts[a.status]+' · +'+fmt(a.tokens,0)+' · '+fmt(a.elapsed_ms/1000)+' s':'—'
+   b.result.textContent=a?(a.finish==='loop_reasoning'?t('추론 반복','Reasoning loop'):a.finish==='loop_answer'?t('답변 반복','Answer loop'):verdicts[a.status])+' · +'+fmt(a.tokens,0)+' · '+fmt(a.elapsed_ms/1000)+' s':'—'
   })
   previous=i
   if(timer)return
