@@ -27,12 +27,12 @@ export function cleanSettings(s){
   else if(typeof v==='number'&&Number.isFinite(v))extra[k]=v
   else throw Error('Unsupported inference option')
  }
- return {seed:s.seed,max_tokens:s.max_tokens,temperature:s.temperature,top_p:s.top_p,execution:s.execution||'serial',concurrency:s.concurrency||1,extra}
+ return {...(s.execution==='independent'&&s.lanes?{lanes:s.lanes}:{}),seed:s.seed,max_tokens:s.max_tokens,temperature:s.temperature,top_p:s.top_p,execution:s.execution||'serial',concurrency:s.concurrency||1,extra}
 }
 export async function sample(a,d,publish){
  if(!d||typeof d.text!=='string'||!['pass','fail','limit'].includes(a.status))throw Error('Incomplete answer')
  const row={}
- for(const k of ['idx','rep','seed','status','tokens','finish','source','elapsed_ms','first_ms','decode_tps','prefill_tps','prompt_tokens','prompt_ms','predicted_ms','reasoning_tokens','draft_accepted','draft_proposed','verify_rounds','verify_ms','cached_tokens']){
+ for(const k of ['idx','rep','seed','status','tokens','finish','source','elapsed_ms','first_ms','decode_tps','prefill_tps','prompt_tokens','prompt_n','predicted_n','prompt_ms','predicted_ms','reasoning_tokens','draft_accepted','draft_proposed','verify_rounds','verify_ms','cached_tokens']){
   const v=a[k]??a.more?.[k]
   if(v!=null&&(typeof v==='number'||['status','finish','source'].includes(k)))row[k]=typeof v==='number'?Math.round(v*1000)/1000:v
  }

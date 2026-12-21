@@ -3,6 +3,7 @@ import {unpack,validate,stable,median} from './site/check.mjs'
 const repo='yunjingyu/TruthBenchmark-Results'
 async function get(route,login=false){
  const r=await fetch('https://api.github.com/'+route,{headers:login?{Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{},redirect:'error',signal:AbortSignal.timeout(30000)})
+ if(r.status===403&&login&&route.startsWith('gists/'))return get(route,false)
  if(!r.ok){if(r.status===404||r.status===410||r.status===422)return null;throw Error('GitHub HTTP '+r.status)}
  return r.json()
 }
@@ -19,7 +20,8 @@ for(let page=1;;page++){
   if(!/^[a-f0-9]{32}$/.test(gist)||issue.title!=='Run '+gist||!/^[a-f0-9]{64}$/.test(sha)||!/^[a-f0-9]{40}$/.test(rev)||gists.has(gist))continue
   const g=await get('gists/'+gist+'/'+rev,true)
   if(!g?.public||g.owner?.id!==issue.user.id||!g.files?.['start.json']){rejected++;continue}
-  const first=g.history?.at(-1)
+  const history=g.history??(await get('gists/'+gist,true))?.history
+  const first=history?.at(-1)
   if(!first||!/^[a-f0-9]{40}$/.test(first.version)){rejected++;continue}
   const initial=await get('gists/'+gist+'/'+first.version,true)
   try{

@@ -23,12 +23,13 @@ export async function validate(run){
  const {header:h,rows,duration,online}=run
  keys(h,['pack','mode','settings','profile','app','nonce','parent','answers','schema','grader'])
  assert(h.schema===1&&h.pack===PACK&&label(h.app)&&label(h.grader)&&typeof h.answers==='boolean'&&typeof online==='boolean'&&num(duration)&&duration>0)
- assert(/^[0-9a-f-]{36}$/.test(h.nonce)&&(!h.parent||int(h.parent)))
+ assert(typeof h.nonce==='string'&&/^[0-9a-f-]{36}$/.test(h.nonce)&&(h.parent==null||int(h.parent)))
  const {mode:m,settings:s,profile:p}=h
  keys(m,['kind','count','need'])
  assert(int(m.count)&&int(m.need)&&m.need>0&&m.need<=m.count&&((m.kind==='quick'&&m.count===1&&m.need===1)||(m.kind==='standard'&&m.count===3&&m.need===2)||m.kind==='custom'))
- keys(s,['seed','temperature','max_tokens','top_p','execution','concurrency','extra'])
+ keys(s,['lanes','seed','temperature','max_tokens','top_p','execution','concurrency','extra'])
  assert(int(s.seed)&&s.seed<=4294967295&&int(s.max_tokens)&&num(s.temperature)&&num(s.top_p)&&s.top_p<=1&&int(s.concurrency)&&s.concurrency>0&&['parallel','serial','independent'].includes(s.execution)&&(s.execution==='parallel'||s.concurrency===1))
+ if(s.execution==='independent')assert(int(s.lanes)&&s.lanes>=1&&s.lanes<=256)
  assert(stable(s)===stable(cleanSettings(s)),'Unknown settings')
  keys(p,['name','family','quant','bpw','file','binary','engine','version','commit','kv','draft','experts','context','cuda','hardware','params','options'])
  for(const [k,v] of Object.entries(p)){
@@ -45,7 +46,7 @@ export async function validate(run){
  const times=[],ttft=[],areas=[0,0,0,0]
  for(let i=0;i<rows.length;i++){
   const r=rows[i]
-  keys(r,['idx','rep','seed','status','tokens','finish','source','elapsed_ms','first_ms','decode_tps','prefill_tps','prompt_tokens','prompt_ms','predicted_ms','reasoning_tokens','draft_accepted','draft_proposed','verify_rounds','verify_ms','cached_tokens','answerHash','answer','points'])
+  keys(r,['idx','rep','seed','status','tokens','finish','source','elapsed_ms','first_ms','decode_tps','prefill_tps','prompt_tokens','prompt_n','predicted_n','prompt_ms','predicted_ms','reasoning_tokens','draft_accepted','draft_proposed','verify_rounds','verify_ms','cached_tokens','answerHash','answer','points'])
   assert(r.idx===Math.floor(i/m.count)&&r.rep===i%m.count&&r.seed===((s.seed+r.idx+1000*r.rep)>>>0),'Missing, repeated or unexpected question / seed')
   assert(['pass','fail','limit'].includes(r.status)&&(r.status==='limit'?['length','max_tokens']:['stop','eos','done']).includes(r.finish),'Inconsistent finish')
   for(const [k,v] of Object.entries(r))if(!['answer','answerHash','status','finish','source','points'].includes(k))assert(num(v))
@@ -71,22 +72,24 @@ export async function validate(run){
    assert(int(r.tokens))
    const limit=s.extra.max_completion_tokens??s.max_tokens
    if(limit&&r.tokens>limit)flags.add('token limit')
+   if(r.predicted_n!=null&&Math.abs(r.predicted_n-r.tokens)>1)flags.add('generation counter')
    if(r.reasoning_tokens>r.tokens)flags.add('token count')
    tokens+=r.tokens;measured++
    const ms=r.predicted_ms??(r.first_ms!=null?r.elapsed_ms-r.first_ms:null)
    if(ms>0){
-    const n=r.predicted_ms!=null?r.tokens:Math.max(0,r.tokens-1)
+    const n=r.predicted_ms!=null?(r.predicted_n??r.tokens):Math.max(0,r.tokens-1)
     decode+=n;dt+=ms
     if(r.predicted_ms!=null&&r.decode_tps>0&&Math.abs(r.decode_tps*ms/1000-n)>Math.max(3,n*.05))flags.add('decode timing')
     if(ms>r.elapsed_ms*1.1+100)flags.add('elapsed time')
    }
   }
-  if(r.prompt_tokens&&r.prompt_ms>0&&!r.cached_tokens){pre+=r.prompt_tokens;pt+=r.prompt_ms}
+  if(r.prompt_tokens&&r.prompt_ms>0&&!r.cached_tokens){pre+=r.prompt_n??r.prompt_tokens;pt+=r.prompt_ms}
   hist.push([r.idx,r.rep,r.status,r.tokens,r.elapsed_ms,r.answerHash])
   answers.push(r.answerHash)
  }
  if(spent>duration*s.concurrency*1.02+1000)flags.add('wall clock')
  if(!online)flags.add('offline start')
+ if(s.extra.seed===false||s.extra.seed===null)flags.add('no wire seed')
  const count=measured===rows.length?tokens:null
  const key=await digest(stable([h.pack,h.grader,m,s,p]))
  return {header:h,key,fingerprint:await digest(stable(hist)),output:await digest(stable(answers)),flags:[...flags],correct,areas,limits,accuracy:correct/2,tokens:count,perCorrect:correct&&count?count/(m.count*correct):null,tts:median(times)/1000,ttft:median(ttft),decode:dt?decode*1000/dt:null,prefill:pt?pre*1000/pt:null,duration}
