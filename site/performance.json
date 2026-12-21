@@ -76,5 +76,227 @@
       "prose": 37.53,
       "chat": 52.3
     }
+  },
+  {
+    "suite": "truth-performance-v1",
+    "gpu": "RTX 3090 24 GB",
+    "cpu": "Ryzen 9 9950X",
+    "ram": "189 GB DDR5-5400",
+    "os": "Windows 11 Pro",
+    "driver": "621.14",
+    "slots": 1,
+    "seed": 1512,
+    "sampling": {
+      "conv": [
+        0.6,
+        1,
+        1200
+      ],
+      "struct": [
+        0,
+        1,
+        8192
+      ],
+      "prose": [
+        0.6,
+        1,
+        1200
+      ],
+      "chat": [
+        0.6,
+        0.95,
+        8192,
+        20
+      ],
+      "prefill": [
+        0,
+        1,
+        32
+      ],
+      "c1": [
+        0.6,
+        1,
+        1200
+      ]
+    },
+    "model": "Qwen4-35B-A3B",
+    "quant": "NVFP4",
+    "bpw": 4.99,
+    "GB": 34.38,
+    "engine": "Basalt Ogre 0.7.2",
+    "draft": "DF2 · Spec 8",
+    "context": 131072,
+    "avg": 333.4,
+    "peak": 459.2,
+    "ttft": 171,
+    "tokens": 9303,
+    "conv": 209.2,
+    "struct": 435.8,
+    "prose": 168.2,
+    "chat": 193.7,
+    "chars": 12031,
+    "chatTokens": 2354,
+    "p4": 5435.2,
+    "p8": 5556.5,
+    "p16": 5601.3,
+    "p32": 5592.9,
+    "p64": 5494.2,
+    "p128": 5323.1,
+    "c1": 203.1,
+    "date": "2026-12-22",
+    "acceptance": {
+      "conv": 64.34,
+      "struct": 96.5,
+      "prose": 59.89,
+      "chat": 62.99
+    }
+  },
+  {
+    "suite": "truth-performance-v1",
+    "gpu": "RTX 3090 24 GB",
+    "cpu": "Ryzen 9 9950X",
+    "ram": "189 GB DDR5-5400",
+    "os": "Windows 11 Pro",
+    "driver": "621.14",
+    "slots": 1,
+    "seed": 1512,
+    "sampling": {
+      "conv": [
+        0.6,
+        1,
+        1200
+      ],
+      "struct": [
+        0,
+        1,
+        8192
+      ],
+      "prose": [
+        0.6,
+        1,
+        1200
+      ],
+      "chat": [
+        0.6,
+        0.95,
+        8192,
+        20
+      ],
+      "prefill": [
+        0,
+        1,
+        32
+      ],
+      "c1": [
+        0.6,
+        1,
+        1200
+      ]
+    },
+    "model": "Muse-Glimmer-1.5-30B",
+    "quant": "NVFP4",
+    "bpw": 4.74,
+    "GB": 19.31,
+    "engine": "Basalt Ogre 0.10.0",
+    "draft": "DF2 · Spec 16",
+    "context": 133120,
+    "avg": 246.7,
+    "peak": 458.6,
+    "ttft": 361,
+    "tokens": 10403,
+    "conv": 114.2,
+    "struct": 420.3,
+    "prose": 84,
+    "chat": 103.5,
+    "chars": 8605,
+    "chatTokens": 1913,
+    "p4": 1248.7,
+    "p8": 1236.6,
+    "p16": 1209.1,
+    "p32": 1164.2,
+    "p64": 1088.2,
+    "p128": 959.2,
+    "c1": 109.3,
+    "date": "2026-12-22",
+    "acceptance": {
+      "conv": 20.11,
+      "struct": 96.92,
+      "prose": 12.98,
+      "chat": 18.26
+    }
+  },
+  {
+    "suite": "truth-performance-v1",
+    "gpu": "RTX 3090 24 GB",
+    "cpu": "Ryzen 9 9950X",
+    "ram": "189 GB DDR5-5400",
+    "os": "Windows 11 Pro",
+    "driver": "621.14",
+    "slots": 1,
+    "seed": 1512,
+    "sampling": {
+      "conv": [
+        0.6,
+        1,
+        1200
+      ],
+      "struct": [
+        0,
+        1,
+        8192
+      ],
+      "prose": [
+        0.6,
+        1,
+        1200
+      ],
+      "chat": [
+        0.6,
+        0.95,
+        8192,
+        20
+      ],
+      "prefill": [
+        0,
+        1,
+        32
+      ],
+      "c1": [
+        0.6,
+        1,
+        1200
+      ]
+    },
+    "model": "Mistral 5 Nano Preview",
+    "quant": "MXFP4",
+    "bpw": 4.73,
+    "GB": 59.21,
+    "engine": "Basalt Ogre 0.10.0",
+    "draft": "MTP · Spec 4",
+    "context": 133120,
+    "avg": 94.7,
+    "peak": 134,
+    "ttft": 806,
+    "tokens": 9892,
+    "conv": 64,
+    "struct": 113.4,
+    "prose": 61,
+    "chat": 57.9,
+    "chars": 9082,
+    "chatTokens": 2398,
+    "p4": 1012.5,
+    "p8": 1623.8,
+    "p16": 1847.5,
+    "p32": 1785.8,
+    "p64": 1590,
+    "p128": 1302.4,
+    "c1": 57,
+    "date": "2026-12-22",
+    "acceptance": {
+      "conv": 43.84,
+      "struct": 87.31,
+      "prose": 40.72,
+      "chat": 61.24
+    }
   }
 ]
