@@ -1,0 +1,23 @@
+# Truth Benchmark · Community rankings
+
+[Rankings and replay](https://yunjingyu.github.io/TruthBenchmark-Results/) · [Truth Benchmark desktop](https://github.com/yunjingyu/TruthBenchmark)
+
+The desktop app submits opt-in runs as issues referencing a version of a public GitHub Gist. This repository contains the validator and static viewer. Keep feature requests and bug reports in the desktop repository.
+
+## Method
+
+Only complete Truth 200 records qualify. Quick uses one response and Standard requires two passes out of three. Custom settings form their own groups. Limits stay in the denominator. Tokens per correct answer includes the cost of misses and is normalized per repetition. TTS measures request-to-finish, not just decoding. Decode uses summed generation time, or a first-token-adjusted estimate when available. Prefill excludes reported cache reuse. Missing values stay empty.
+
+The collector checks ownership, the original session header, payload SHA-256, dataset, seeds, answer digests when shared, order, repetitions, finish reasons, counters and timings. It recalculates every score from reported verdicts. It never runs generated code on Actions. With shared answers, the desktop grader can independently recheck individual questions. Sharing answers is optional. GPQA answers, prompts, private reasoning, raw server arguments, credentials and paths are omitted by the client.
+
+Each configuration has one median per GitHub account and a median across accounts. A matching model file hash is a client claim, not hardware attestation. Community indicates no file fingerprint. Checked indicates a structurally valid report with a fingerprint. Cross-reported indicates multiple accounts, not necessarily independent machines. Suspicious records are kept under review. Duplicate observations and invalid submissions do not count. Automated checks cannot prove a particular model really ran.
+
+## Privacy
+
+Your GitHub identity, selected public profile, settings, per-question metrics and any answers you choose to share are public. Close your issue to withdraw from the next ranking build. Public Gists and their histories are separate GitHub resources. Manage them in your GitHub account. Public copies may persist. Do not submit confidential content.
+
+## Operations
+
+The default branch rebuilds Pages on submissions, withdrawals and daily refresh. A maintainer can exclude a run with the excluded label. The site starts empty. No example scores are seeded. GitHub rate limits and Pages caching apply.
+
+MIT · BaireDon
