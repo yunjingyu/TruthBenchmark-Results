@@ -1,3 +1,80 @@
 [
- {"suite":"truth-performance-v1","date":"2026-12-21","model":"Qwen4-35B-A3B","quant":"NVFP4","bpw":4.99,"GB":34.38,"gpu":"RTX 3090 24 GB","cpu":"Ryzen 9 9950X","ram":"189 GB DDR5-5400","os":"Windows 11 Pro","driver":"621.14","engine":"Basalt Ogre 0.7.2","draft":"RiT-MTP · Spec 8","kv":"INT8","context":131072,"slots":1,"seed":1512,"avg":319.5,"peak":425.5,"ttft":181,"tokens":9303,"accept":82.25,"conv":206.6,"struct":405.0,"prose":170.4,"chat":204.8,"chars":12031,"chatTokens":2354,"p4":5281.1,"p8":5399.9,"p16":5289.0,"p32":5269.3,"p64":5260.9,"p128":null,"failures":{"p128":"HTTP 400"},"c1":248.9,"sampling":{"conv":[0.6,1,1200],"struct":[0,1,8192],"prose":[0.6,1,1200],"chat":[0.6,0.95,8192,20],"prefill":[0,1,32],"c1":[0.6,1,1200]}}
+  {
+    "suite": "truth-performance-v1",
+    "date": "2026-12-21",
+    "model": "Qwen4-35B-A3B",
+    "quant": "NVFP4",
+    "bpw": 4.99,
+    "GB": 34.38,
+    "gpu": "RTX 3090 24 GB",
+    "cpu": "Ryzen 9 9950X",
+    "ram": "189 GB DDR5-5400",
+    "os": "Windows 11 Pro",
+    "driver": "621.14",
+    "engine": "Basalt Ogre 0.7.2",
+    "draft": "RiT-MTP · Spec 8",
+    "kv": "INT8",
+    "context": 131072,
+    "slots": 1,
+    "seed": 1512,
+    "avg": 319.5,
+    "peak": 425.5,
+    "ttft": 181,
+    "tokens": 9303,
+    "conv": 206.6,
+    "struct": 405.0,
+    "prose": 170.4,
+    "chat": 204.8,
+    "chars": 12031,
+    "chatTokens": 2354,
+    "p4": 5281.1,
+    "p8": 5399.9,
+    "p16": 5289.0,
+    "p32": 5269.3,
+    "p64": 5260.9,
+    "p128": null,
+    "failures": {
+      "p128": "HTTP 400"
+    },
+    "c1": 248.9,
+    "sampling": {
+      "conv": [
+        0.6,
+        1,
+        1200
+      ],
+      "struct": [
+        0,
+        1,
+        8192
+      ],
+      "prose": [
+        0.6,
+        1,
+        1200
+      ],
+      "chat": [
+        0.6,
+        0.95,
+        8192,
+        20
+      ],
+      "prefill": [
+        0,
+        1,
+        32
+      ],
+      "c1": [
+        0.6,
+        1,
+        1200
+      ]
+    },
+    "acceptance": {
+      "conv": 57.08,
+      "struct": 96.77,
+      "prose": 37.53,
+      "chat": 52.3
+    }
+  }
 ]

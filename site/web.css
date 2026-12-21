@@ -183,41 +183,7 @@ body:has(#review[open]){overflow:hidden}
 #board{padding:0}#board iframe{display:block;border:0;width:100%;height:calc(96dvh - 50px)}
 
 #app[hidden],#perf[hidden]{display:none!important}
-#suites,.speedTools,.speedHead,.pfprogress,#perf h3,.pfled{display:flex;align-items:center;gap:14px}
-#suites{background:#061c1c;padding:0 2%;gap:26px;border-bottom:1px solid #325854}
-#suites a{padding:14px 0;color:#b6c9ca;border-bottom:3px solid transparent;font-size:clamp(14px,1.35vw,19px);text-decoration:none}
-#suites a[aria-current=true]{color:#33f4ce;border-color:currentColor}
-#perf{background:linear-gradient(#052322,#101418 240px);padding:2%;font-variant-numeric:tabular-nums}
-.speedTools{flex-wrap:wrap;margin-bottom:18px}
-.speedTools input,.speedTools select,.speedTools button{border-radius:8px;padding:10px 14px;border:1px solid #547476;background:#071e1e;color:white;font:inherit;min-width:0}
-.speedTools input{flex:1 1 220px}
-.speedTools button,summary{cursor:pointer}
-.speedHead{padding:14px 2%;background:linear-gradient(110deg,#133f36,#0b2526);border:1px solid #397063;border-radius:12px}
-.speedHead>b{color:#ffe88b;font:bold italic clamp(32px,4vw,60px) 'Segoe UI';text-shadow:0 0 16px #ffcd4644}
-.speedHead>strong{margin-left:auto;color:#b5e773;font-size:clamp(22px,2.5vw,38px)}
-#perf small{font-weight:500;color:#bed0db;font-size:14px}
-#perf h2,#perf h3{margin:0 0 7px;color:white}
-#perf h3{justify-content:space-between;flex-wrap:wrap}
-.speedStats,.speedGroups{display:grid;gap:12px;margin:14px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
-.speedGroups{grid-template-columns:repeat(3,minmax(0,1fr))}
-#perf section,.speedStats>div,#perf details{background:#1b2128;padding:16px;border:1px solid #36434d;border-radius:10px}
-.speedStats b{display:block;color:white;font-size:clamp(21px,2vw,33px)}
-.speedStats>div:first-child b,#perf article p b{color:#34e2bc}
-#perf article{color:#bdcbd5;margin-bottom:16px}
-.meters{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:12px}
-.meters i{height:8px;background:#36414b;border-radius:4px}
-.meters i b{display:block;background:#b7ef72;height:100%;border-radius:inherit}
-.speedGroups section:nth-child(2) i b{background:#5ad3ff}
-.speedGroups section:nth-child(3) i b{background:#be99ef}
-.meters strong{text-align:right;color:white}
-.meters .failed{color:#ff8585}
-.pfled{height:18px;gap:2px;flex:1;align-items:stretch}
-.pfled i{flex:1;background:#34404c;border-radius:2px}
-.pfprogress{padding:10px 0}
-.pfprogress{font-variant-numeric:tabular-nums}
-.pfprogress .pfled{position:relative;min-width:5em}
-.pfprogress .pfled::after{content:"";position:absolute;left:var(--target);top:-18%;bottom:-18%;width:2px;background:white;box-shadow:0 0 5px #fff}
-.pfprogress strong,.pfprogress b{color:var(--risk)}
-.pfprogress strong{font-size:.85em}
-.pf .pffoot{flex-wrap:wrap}
-@media(max-width:990px){.speedGroups{grid-template-columns:1fr}.speedStats{grid-template-columns:1fr 1fr}.speedHead,.pfprogress{flex-wrap:wrap}.pfprogress .pfled{flex-basis:100%;order:3;gap:1px}.speedHead>strong{margin-left:0}.speedHead h2{font-size:18px}.speedStats small{display:block}.speedTools{gap:6px}#perf section{padding:12px}}
+#suites{margin-left:auto;display:flex}
+#suites a{white-space:nowrap;background:#00251f;color:#6be8d1;border:1px solid #42615e;border-radius:7px;padding:6px 12px;font-size:clamp(12px,1.1vw,17px)}
+#suites a[aria-current=true]{display:none}
+@media(max-width:710px){#suites{order:3;margin:6px 0}#desktop{order:4;margin-left:auto}.rankDialog .dialogHead{row-gap:6px}.rankDialog .dialogHead h2{font-size:16px}}
