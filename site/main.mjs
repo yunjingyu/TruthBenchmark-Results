@@ -35,7 +35,7 @@ async function openBoard(entries,valid){
   frame.onload=()=>frame.contentWindow.mountRanking?resolve():reject(Error('Dashboard unavailable'))
   frame.onerror=reject
  })
- frame.src='./dashboard.html?v=1410'
+ frame.src='./dashboard.html?v=mobile1'
  box.replaceChildren(frame)
  await ready
  if(!valid()){frame.remove();return}

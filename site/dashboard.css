@@ -4,20 +4,37 @@
 #workspace .transport{gap:4px;min-width:0}
 #workspace .transport button{font-size:12px}
 @media(max-width:1020px){
- #workspace{display:flex;flex-direction:column;padding:8px;gap:8px;overflow:auto}
- #workspace .stage,#workspace .rail{flex:none;width:100%}
- #workspace .rail{height:65dvh}
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #workspace{display:flex;flex-direction:column;padding:6px;gap:8px;overflow:auto;overscroll-behavior:contain}
+ #workspace .stage,#workspace .rail{flex:none;width:100%;min-width:0;height:auto;max-height:none;min-height:0}
+ #workspace .stage{gap:6px}
+ #workspace .screen{flex:none;width:100%;min-height:0}
+ /* Inline desktop sizing feeds the player's height back into its width. */
+ #workspace .playerWrap:not(:fullscreen){width:100%;max-width:100%!important;min-width:0;margin:0;border-radius:10px}
+ #workspace .playerWrap.sheetOpen:not(:fullscreen){height:clamp(340px,68svh,620px)}
  #workspace .bar{flex-wrap:wrap;height:auto;gap:3px}
  #workspace .summary{min-width:50px}
- #workspace .playerWrap{min-width:0;max-width:none;width:100%}
- #workspace .player{flex-wrap:wrap;gap:2px;padding:4px}
- #workspace .track{order:10;flex:1 0 95%}
+ #workspace .player{display:grid;grid-template-columns:repeat(3,1fr) auto auto 1fr 1fr;gap:2px;padding:4px}
+ #workspace .player .icon{width:100%;min-width:0;padding:0}
+ #workspace .player .time{min-width:0;padding:0 3px;font-size:12px}
+ #workspace #speed{width:54px;padding:0 2px}
+ #workspace .track{grid-column:1/-1;grid-row:2;width:calc(100% - 18px);margin:9px}
  #workspace .transport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #workspace .transport button{max-width:100%;overflow:hidden;font-size:11px}
- #workspace .screen{width:100%;min-height:0}
+ #workspace .railScroll{flex:auto;overflow:visible;padding:12px;overflow-wrap:anywhere}
+ #workspace .railNav{padding:8px;gap:4px}
+ #workspace .railNav input{width:42px}
+ #workspace .playerWrap .expandScore{position:static;display:flex;width:100%;height:28px;margin:0;border-radius:0;justify-content:center}
+ #workspace .playerWrap.sheetOpen .expandScore{display:none}
+ .expandScore::after{content:attr(aria-label);font-size:12px}
 }
 @media(max-width:590px){
- #workspace .bar .summary{flex:1 0 45%}
+ #workspace .bar .summary{flex:1 0 calc(100% - 125px)}
+ #workspace .bar #state{display:none}
+ #workspace .bar{justify-content:space-between}
+ #workspace .bar button.tiny{padding-inline:2px;font-size:11px}
+ #workspace .playerWrap:not(.sheetOpen):not(:fullscreen){display:flex;flex-direction:column}
+ #workspace .playerWrap:not(.sheetOpen) canvas{order:-1}
  #workspace .transport{grid-template-columns:1fr}
  #workspace .bar button{font-size:11px;padding-inline:4px}
 }

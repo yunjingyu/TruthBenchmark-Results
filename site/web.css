@@ -187,3 +187,33 @@ body:has(#review[open]){overflow:hidden}
 #suites a{white-space:nowrap;background:#00251f;color:#6be8d1;border:1px solid #42615e;border-radius:7px;padding:6px 12px;font-size:clamp(12px,1.1vw,17px)}
 #suites a[aria-current=true]{display:none}
 @media(max-width:710px){#suites{order:3;margin:6px 0}#desktop{order:4;margin-left:auto}.rankDialog .dialogHead{row-gap:6px}.rankDialog .dialogHead h2{font-size:16px}}
+
+@media(max-width:780px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{padding:4px}
+ .rankDialog .dialogHead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:9px 12px;height:auto}
+ .rankDialog .dialogHead .rkBrand{font-size:clamp(15px,4vw,19px);border:0;padding:0}
+ .rankDialog .dialogHead h2{grid-area:2/1;font-size:16px}
+ #suites{grid-area:1/2;margin:0}
+ #suites a{padding:5px 7px;font-size:12px;min-width:132px;text-align:center}
+ #desktop{grid-area:2/2;font-size:12px;justify-self:end;margin:0}
+ #locale{grid-area:2/2;justify-self:start;margin:0;font-size:12px}
+ #app .rkActions{display:grid;grid-template-columns:1fr 1fr minmax(84px,.8fr);gap:5px}
+ #app .rkActions button{font-size:12px;min-width:0;gap:3px;padding:0 3px}
+ #app .rkSearch{grid-row:2;grid-column:1/3;min-width:0}
+ #app .rkSearch input{min-width:0;width:100%;font-size:16px;padding-inline:27px 4px}
+ #app .rkSearch input::placeholder{font-size:clamp(11px,3.2vw,14px)}
+ #app .rkSearch svg{left:7px;width:14px}
+ #app #rkReset{grid-row:2;grid-column:3}
+ #app .rkOrder{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));max-width:none}
+ #app .rkOrder button{grid-column:span 4;min-width:0;padding:0;font-size:clamp(10px,2.85vw,14px);font-style:normal;white-space:nowrap;height:34px}
+ #app .rkOrder button:nth-child(-n+4){grid-column:span 3}
+
+ #app .rkEntry:not([data-tier=line]) .rkTitle strong{font-style:normal;line-height:1.26}
+ #app .rkEntry:not([data-tier=line]) .rkGo button{height:33px;font-size:12px}
+ #app .rkEntry:not([data-tier=line]) .rkAccuracy.compact b{font-size:clamp(12px,3.4vw,18px)}
+ #review[open]{position:fixed;inset:0;width:100%;height:100%;max-height:none;max-width:none;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
+ #review header{flex:none;padding:5px 10px}
+ #board{flex:1;min-height:0}
+ #board iframe{height:100%}
+}
