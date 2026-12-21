@@ -1,4 +1,4 @@
-import {rankings,scheduleLabel} from './rank.mjs'
+import {rankings,scheduleLabel} from './rank.mjs?tree=1'
 
 const $=s=>document.querySelector(s)
 const preference=new URLSearchParams(location.search).get('lang')
