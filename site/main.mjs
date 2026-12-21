@@ -1,4 +1,4 @@
-import {rankings} from './rank.mjs?v=149'
+import {rankings} from './rank.mjs?v=1410'
 
 const $=s=>document.querySelector(s)
 const preference=new URLSearchParams(location.search).get('lang')
@@ -35,7 +35,7 @@ async function openBoard(entries,valid){
   frame.onload=()=>frame.contentWindow.mountRanking?resolve():reject(Error('Dashboard unavailable'))
   frame.onerror=reject
  })
- frame.src='./dashboard.html?v=148'
+ frame.src='./dashboard.html?v=1410'
  box.replaceChildren(frame)
  await ready
  if(!valid()){frame.remove();return}

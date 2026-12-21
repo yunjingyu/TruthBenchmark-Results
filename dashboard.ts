@@ -1,4 +1,4 @@
-import {boardLabels} from 'app/src/community/rank.mjs'
+import {boardLabels,displayModelName} from 'app/src/community/rank.mjs'
 
 import 'app/src/style.css'
 import 'app/src/workbench.css'
@@ -29,7 +29,7 @@ window.mountRanking=(entries,ko)=>{
  const lines=entries.map((entry,i)=>{
   const {issue,header:h}=entry.record
   const label=names[i]+(names.indexOf(names[i])!==names.lastIndexOf(names[i])?' #'+issue:'')
-  return group({id:'community-'+issue,label,model:h.profile.name,created:0,pack:hash,mode:h.mode,settings:h.settings,imported:true},publicAttempts(entry).map(a=>{if(a.published)delete a.published.regrade;return a}),200)
+  return group({id:'community-'+issue,label,model:displayModelName(h.profile),created:0,pack:hash,mode:h.mode,settings:h.settings,imported:true},publicAttempts(entry).map(a=>{if(a.published)delete a.published.regrade;return a}),200)
  })
 
  const mode=lines.map(l=>l.run.mode).reduce((a,b)=>a.count>=b.count?a:b)
@@ -42,7 +42,7 @@ window.mountRanking=(entries,ko)=>{
  if(lines.some(l=>l.run.mode.need!==mode.need||l.run.mode.count!==mode.count))$('mode').selectedOptions[0].textContent=t('기록별 기준','Per run')
  $('tokensCompare').onclick=()=>compareTokens(board)
  $('compare').onclick=()=>compareAnswers(board)
- $('params').onclick=()=>dialog(t('실행 설정','Settings'),'<div class="padded">'+entries.map(({record:r})=>'<h3>#'+r.issue+' · '+esc(r.header.profile.name)+'</h3><pre>'+esc(JSON.stringify(r.header,null,2))+'</pre><button data-save="'+r.issue+'">'+t('설정 다운로드','Download settings')+'</button>').join('')+'</div>')
+ $('params').onclick=()=>dialog(t('실행 설정','Settings'),'<div class="padded">'+entries.map(({record:r})=>'<h3>#'+r.issue+' · '+esc(displayModelName(r.header.profile))+'</h3><pre>'+esc(JSON.stringify(r.header,null,2))+'</pre><button data-save="'+r.issue+'">'+t('설정 다운로드','Download settings')+'</button>').join('')+'</div>')
  $('modal').onclick=e=>{
  const id=e.target.closest('[data-save]')?.dataset.save
  if(!id)return
