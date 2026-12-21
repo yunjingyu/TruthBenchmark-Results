@@ -14,7 +14,7 @@ Each configuration has one median per GitHub account and a median across account
 
 ### Legacy
 
-A Legacy badge identifies a previously completed run. The contributor supplies the original app version. The collector verifies the report and recalculates the score, but the publication timestamp is not a benchmark start time. Legacy runs are grouped separately from live submissions and cannot receive a Checked badge. The model format describes the primary MoE expert or dense FFN weights. A dash means unavailable or incomplete. Legacy reports share answer hashes, never generated text.
+A Legacy badge identifies a previously completed run. The contributor supplies the original app version. The collector verifies the report and recalculates the score, but the publication timestamp is not a benchmark start time. Legacy runs are grouped separately from live submissions and cannot receive a Checked badge. The model format describes the primary MoE expert or dense FFN weights. A dash means unavailable or incomplete. Legacy reports keep the original answer hashes. Contributors may attach final answers to the pinned Gist revision. The viewer validates each answer against the original digest. This does not add a run or change the score. Empty answers, GPQA items and reasoning are excluded.
 
 ## Privacy
 
