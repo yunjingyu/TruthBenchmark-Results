@@ -22,14 +22,14 @@
     "ttft": 181,
     "tokens": 9303,
     "conv": 206.6,
-    "struct": 405.0,
+    "struct": 405,
     "prose": 170.4,
     "chat": 204.8,
     "chars": 12031,
     "chatTokens": 2354,
     "p4": 5281.1,
     "p8": 5399.9,
-    "p16": 5289.0,
+    "p16": 5289,
     "p32": 5269.3,
     "p64": 5260.9,
     "p128": null,
@@ -75,7 +75,9 @@
       "struct": 96.77,
       "prose": 37.53,
       "chat": 52.3
-    }
+    },
+    "id": "c9620011667447b9adf5896efadb27c4",
+    "user": "yunjingyu"
   },
   {
     "suite": "truth-performance-v1",
@@ -149,7 +151,10 @@
       "struct": 96.5,
       "prose": 59.89,
       "chat": 62.99
-    }
+    },
+    "id": "101de5f8f2694b2ab4741aa2d6879540",
+    "user": "yunjingyu",
+    "kv": "INT8"
   },
   {
     "suite": "truth-performance-v1",
@@ -223,7 +228,10 @@
       "struct": 96.92,
       "prose": 12.98,
       "chat": 18.26
-    }
+    },
+    "id": "6941c50fc6bd469b89ac95c6dd82d79e",
+    "user": "yunjingyu",
+    "kv": "INT8"
   },
   {
     "suite": "truth-performance-v1",
@@ -297,6 +305,9 @@
       "struct": 87.31,
       "prose": 40.72,
       "chat": 61.24
-    }
+    },
+    "id": "cd073cabf634421c885c1cfa9842f663",
+    "user": "yunjingyu",
+    "kv": "INT8"
   }
 ]

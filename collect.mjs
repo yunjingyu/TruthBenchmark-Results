@@ -7,12 +7,15 @@ async function get(route,login=false){
  if(!r.ok){if(r.status===404||r.status===410||r.status===422)return null;throw Error('GitHub HTTP '+r.status)}
  return r.json()
 }
+import {performanceFeed} from './performance-feed.mjs'
+const performance=performanceFeed(JSON.parse(await fs.readFile('site/performance.json','utf8')))
 const records=[],seen=new Set(),nonces=new Set(),gists=new Set()
 let rejected=0
 for(let page=1;;page++){
  const issues=await get('repos/'+repo+'/issues?state=open&sort=created&direction=asc&per_page=100&page='+page,true)
  if(!issues)throw Error('Issues unavailable')
  for(const issue of issues){
+  performance.add(issue)
   if(issue.pull_request||!/^Run [0-9a-f]{32}$/.test(issue.title)||issue.user.type!=='User'||issue.labels.some(l=>l.name==='excluded'))continue
   let ref
   try{ref=JSON.parse(issue.body)}catch{continue}
@@ -50,3 +53,5 @@ for(const r of records){
 }
 await fs.writeFile('site/index.json',JSON.stringify({updated:new Date().toISOString(),records}))
 console.log(records.length+' valid, '+rejected+' rejected')
+
+await fs.writeFile('site/performance.json',JSON.stringify(performance.results()))
