@@ -1,0 +1,22 @@
+#prompt,#prompt+.flow,.reviewPrompt{display:none}
+#workspace .playerWrap{max-width:calc((100dvh - 165px)*1.77778)}
+#workspace .transport{gap:4px;min-width:0}
+#workspace .transport button{font-size:12px}
+@media(max-width:1020px){
+ #workspace{display:flex;flex-direction:column;padding:8px;gap:8px;overflow:auto}
+ #workspace .stage,#workspace .rail{flex:none;width:100%}
+ #workspace .rail{height:65dvh}
+ #workspace .bar{flex-wrap:wrap;height:auto;gap:3px}
+ #workspace .summary{min-width:50px}
+ #workspace .playerWrap{min-width:0;max-width:none;width:100%}
+ #workspace .player{flex-wrap:wrap;gap:2px;padding:4px}
+ #workspace .track{order:10;flex:1 0 95%}
+ #workspace .transport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #workspace .transport button{max-width:100%;overflow:hidden;font-size:11px}
+ #workspace .screen{width:100%;min-height:0}
+}
+@media(max-width:590px){
+ #workspace .bar .summary{flex:1 0 45%}
+ #workspace .transport{grid-template-columns:1fr}
+ #workspace .bar button{font-size:11px;padding-inline:4px}
+}

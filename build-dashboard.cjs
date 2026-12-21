@@ -1,0 +1,6 @@
+const path=require('node:path')
+const app=path.resolve(process.argv[2])
+const es=require(path.join(app,'node_modules/esbuild'))
+es.buildSync({entryPoints:['dashboard.ts'],alias:{app},bundle:true,minify:true,legalComments:'inline',outfile:'site/dashboard.js',external:['./arena.png']})
+const fs=require('node:fs')
+fs.appendFileSync('site/dashboard.css',fs.readFileSync('responsive.css'))

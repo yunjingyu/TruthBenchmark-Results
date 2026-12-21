@@ -299,7 +299,8 @@ export async function rankings(host,read,actions={}){
    const compact=searchKey(text)
    return (level==='review'?r.flags.length:!r.flags.length&&(!level||badges.get(r.key)===level))&&words.every(([w,q])=>text.includes(w)||(q&&compact.includes(q)))&&match('#filterMode',mode(r.header))&&match('#filterSchedule',schedule(r.header.settings))&&match('#filterGPU',p.hardware?.gpu)&&match('#filterEngine',p.engine)
   })
-  const upper=selected===root||selected.rows.some(({header:{profile:p}})=>[modelParts(p).family,modelParts(p).name].some(s=>modelKey(s)===modelKey(selected.name)))
+  // Only the root is an aggregate leaderboard. A selected branch lists its packs.
+  const upper=selected===root
   const individual=!upper&&!selected.children.size
   groupToggle.hidden=k!=='accuracy'||!upper
   groupToggle.setAttribute('aria-pressed',String(combined))
@@ -326,7 +327,7 @@ export async function rankings(host,read,actions={}){
    const owner='@'+users[0]+(users.length>1?t(' 외 '+(users.length-1)+'명',' +'+(users.length-1)):'')
    const {name,tag,bitsLabel}=modelParts(p)
    const expandable=r.children.length>1
-   const merged=r.topBits&&r.group.length>1
+   const merged=r.topBits&&expandable
    const branch=t('하위 기록','Runs')+' ('+r.children.length+')'
    const bitLabel=r.topBits?r.topBits+t('비트','-bit'):bitsLabel
    const summary=[...new Set(r.group.map(x=>modelParts(x.header.profile).tag))].filter(Boolean).join(' / ')

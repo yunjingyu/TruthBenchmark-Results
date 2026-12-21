@@ -34,40 +34,11 @@ body:has(#review[open]){overflow:hidden}
 #review :is(button,select){font:inherit;color:inherit;font-weight:650;background:#153735;border:1px solid #3d736d;padding:7px 12px;border-radius:6px;cursor:pointer}
 #review :is(button,select):hover{border-color:var(--mint)}
 #review #close{font:24px/1 sans-serif;padding:5px 10px}
-#review #rkPlay{color:#001713;background:var(--mint);min-width:7.4em}
-#review .transport,#review .answerTime,#review .totals,#review .model{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#review input{margin:0;min-width:0;flex:1;cursor:pointer}
-#review input:disabled{cursor:default}
-#review small,#review .model span{color:var(--muted);font-size:.9em;display:block}
-#review #rkN{min-width:12em;text-align:right}
-#rkBars section,#rkInspect article{border:1px solid #2a4648;background:#112326;min-width:0;padding:clamp(10px,1.5vw,17px);border-radius:11px;overflow-wrap:anywhere}
-#rkBars section{margin-top:14px}
-#rkBars .model strong,#rkBars .model b{color:var(--t);font-size:1.14em}
-#rkBars .model b{margin-left:auto}
-#rkBars .totals{justify-content:space-between;margin-top:6px}
-#review .rkTrack{background:#263f41;height:9px;border-radius:7px;margin:6px 0 12px;overflow:hidden}
-#review .rkTrack div{height:100%;background:var(--t);border-radius:inherit}
-#review .sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-#review .cells{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));margin-top:4px}
-#review .pass{--color:#44e3b8;color:var(--color)}
-#review .fail{--color:#ff8789;color:var(--color)}
-#review .limit{--color:#ffc463;color:var(--color)}
-#review .cells button{border:none;height:20px;padding:0;background:var(--color);border-radius:1px;min-width:0;border-right:1px solid #102227}
-#review .cells button:is(:hover,:focus-visible,[aria-current]){position:relative;outline:2px solid #fff;outline-offset:0;z-index:1}
-#review .legend{display:flex;justify-content:end;gap:1.1em;font-size:.88em;margin:12px 0}
-#review .legend span:before{content:"";display:inline-block;width:.65em;height:.65em;background:currentColor;border-radius:50%;margin-right:.35em}
-#rkInspect{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(355px,100%),1fr));gap:14px}
-#rkInspect article{display:flex;flex-direction:column;align-items:start;gap:8px}
-#rkInspect .answerTime,#rkInspect details{width:100%}
-#rkInspect summary{cursor:pointer;color:var(--mint)}
-#rkInspect pre{margin:0;color:#eff7f4;background:#081418;max-height:36vh;width:100%;min-height:3em;overflow:auto;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace}
-#rkInspect .copyConfig{margin-top:auto}
 @media(max-width:980px){
  footer{display:block}
  footer a{display:inline-block;margin-top:.6em}
  .rankDialog .dialogHead .rkPack{display:none}
  #locale{margin-left:auto}
- #review .sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:710px){
  .rankDialog .dialogHead{gap:0 12px;padding:8px 3%;flex-wrap:wrap;height:auto;min-height:68px}
@@ -121,15 +92,6 @@ body:has(#review[open]){overflow:hidden}
  #app .rkFacts section{border:0;padding:9px}
  #app .rkRunHead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  #app .rkRunHead>div:first-child{grid-column:1/-1}
- #review .transport{gap:8px}
- #review #rkQ{min-width:100%;order:3}
- #review #rkN{min-width:0;font-size:13px}
- #review .sheet{grid-template-columns:minmax(0,1fr)}
- #review .cells{gap:1px;grid-template-columns:repeat(25,minmax(0,1fr))}
- #review .cells button{height:18px}
- #review .model{gap:4px 10px}
- #review .model strong{font-size:15px}
- #review small,#review .model span,#review .totals{font-size:12px}
 }
 @media(max-width:450px){
  #app .rkEntry:not([data-tier="line"]) .rkGo{grid-template-columns:1fr 1fr;gap:3px 7px}
@@ -216,3 +178,6 @@ body:has(#review[open]){overflow:hidden}
  #app .rkEntry[data-tier="3"] .rkRow,#app .rkEntry[data-tier="2"] .rkRow{padding-block:25px 30px}
 }
 @container(min-width:781px){#app .rkEntry:not([data-tier=line]) .rkTitle[data-long=true] strong{font-size:clamp(14px,1.32cqw,20px)}}
+#review{width:98vw;max-width:none;max-height:98dvh;background:#101317}
+#review header{padding:6px 16px;background:#15181d}
+#board{padding:0}#board iframe{display:block;border:0;width:100%;height:calc(96dvh - 50px)}
