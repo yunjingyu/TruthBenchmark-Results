@@ -241,3 +241,11 @@ dialog.rankDialog[open]{display:flex;flex-direction:column}
 
 .tbRanks #rkGroup:not([hidden]){display:inline-flex;margin:.7em 0 0;padding:.35em .9em;font-weight:700;border:1px solid #63938d;border-radius:6px;background:#0b2425;color:#deefef}
 .tbRanks #rkGroup[aria-pressed=true]{color:#3de4c7;border-color:#0bbca0}
+
+/* Leave the podium art and metric type unchanged. */
+.rankDialog .tbRanks .rkActions svg,.rankDialog .tbRanks .rkGo svg{width:1em;height:1em;max-width:19px;max-height:19px}
+.rankDialog .tbRanks .rkShield{scale:.74;transform-origin:center}
+.rankDialog .tbRanks .rkEntry:not([data-tier="line"]) .rkPlace{scale:.8}
+.rankDialog .dialogHead .rkBrand .mark{font-size:.77em}
+.rankDialog #closeModal svg{width:20px;height:20px}
+
