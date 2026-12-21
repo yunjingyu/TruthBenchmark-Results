@@ -29,7 +29,7 @@ for(let page=1;;page++){
    if(initial?.owner?.id!==issue.user.id||stable(JSON.parse(initial.files['start.json'].content))!==stable(run.header))throw Error('Header changed')
    const stats=await validate(run)
    if(seen.has(stats.fingerprint)||nonces.has(run.header.nonce))throw Error('Duplicate')
-   if(run.duration>Date.parse(issue.created_at)-Date.parse(g.created_at)+3000)stats.flags.push('start time')
+   if(!run.header.legacy&&run.duration>Date.parse(issue.created_at)-Date.parse(g.created_at)+3000)stats.flags.push('start time')
    if(run.header.parent&&!records.some(x=>x.issue===run.header.parent&&stable(x.header.mode)===stable(run.header.mode)&&stable(x.header.settings)===stable(run.header.settings)))stats.flags.push('changed settings')
    records.push({...stats,issue:issue.number,uid:issue.user.id,user:issue.user.login,at:issue.created_at,gist,sha,rev})
    seen.add(stats.fingerprint);nonces.add(run.header.nonce);gists.add(gist)

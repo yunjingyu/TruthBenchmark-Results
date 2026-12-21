@@ -12,6 +12,10 @@ The collector checks ownership, the original session header, payload SHA-256, da
 
 Each configuration has one median per GitHub account and a median across accounts. A matching model file hash is a client claim, not hardware attestation. Community indicates no file fingerprint. Checked indicates a structurally valid report with a fingerprint. Cross-reported indicates multiple accounts, not necessarily independent machines. Suspicious records are kept under review. Duplicate observations and invalid submissions do not count. Automated checks cannot prove a particular model really ran.
 
+### Legacy
+
+A Legacy badge identifies a previously completed run. The contributor supplies the original app version. The collector verifies the report and recalculates the score, but the publication timestamp is not a benchmark start time. Legacy runs are grouped separately from live submissions and cannot receive a Checked badge. The model format describes the primary MoE expert or dense FFN weights. A dash means unavailable or incomplete. Legacy reports share answer hashes, never generated text.
+
 ## Privacy
 
 Your GitHub identity, selected public profile, settings, per-question metrics and any answers you choose to share are public. Close your issue to withdraw from the next ranking build. Public Gists and their histories are separate GitHub resources. Manage them in your GitHub account. Public copies may persist. Do not submit confidential content.
