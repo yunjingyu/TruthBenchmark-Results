@@ -183,6 +183,7 @@ export async function rankings(host,read,actions={}){
  <div class="rkActions">
  <button id="rkModels" aria-expanded="false" aria-controls="rkTree">${icon('M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5')}<span>${pick}</span>${down}</button>
  <label class="rkSearch">${icon('M17 17l4 4M10.5 3a7.5 7.5 0 1 0 .01 0')}<input type="search" placeholder="${search}" aria-label="${search}"></label>
+ <button id="rkReset" title="${t('비교 선택, 검색, 필터, 정렬 초기화','Reset selections, search, filters and sorting')}">${icon('M3 4v6h6M3.5 10a9 9 0 1 1 .5 6')}${t('초기화','Reset')}</button>
  <button id="rkToggle" aria-expanded="false" aria-controls="rkFilters">${sliders}<span>${t('필터','Filters')}</span></button>
  <button id="watch" disabled></button></div>
  <div class="rkOrder">${tabs.map(k=>'<button data-sort="'+k+'">'+col[k]+'</button>').join('')}<button id="rkExtra" hidden></button></div>
@@ -200,7 +201,7 @@ export async function rankings(host,read,actions={}){
  <button id="reverse"></button></div>
  <div class="rkBounds"><b>${t('모델 용량','Model size')}</b>
  ${['min','max'].map((k,i)=>'<label><input type="number" step="any" min="0" id="gb'+k+'" placeholder="'+(i?t('최대','Max'):t('최소','Min'))+'" aria-label="'+(i?t('최대 용량 GB','Maximum GB'):t('최소 용량 GB','Minimum GB'))+'"> GB '+(i?t('이하','max'):t('이상','min'))+'</label>').join('')}
- <button id="clearSize">${t('제한 없음','Any size')}</button><button id="rkReset">${t('초기화','Reset')}</button></div></div>
+ <button id="clearSize">${t('제한 없음','Any size')}</button></div></div>
  <div id="rkChosen"></div><div id="rkPanel" role="status"></div><div id="rkList"></div>
  <div class="rkStamp">${t('갱신','Updated')} ${esc(new Date(updated).toLocaleString(t('ko-KR','en-US')))}</div></section>`
  let selected=root,serial=0,comparison=new Map(),current=[],descending=true,busy=false
@@ -494,7 +495,23 @@ export async function rankings(host,read,actions={}){
  el('#rkToggle').onclick=()=>{filters.hidden=!filters.hidden;el('#rkToggle').setAttribute('aria-expanded',String(!filters.hidden))}
  el('#reverse').onclick=()=>choose(order.value)
  el('#clearSize').onclick=()=>{min.value=max.value='';show()}
- el('#rkReset').onclick=()=>{comparison.clear();filters.querySelectorAll('select:not(#sortBy)').forEach(s=>s.value='');query.value=min.value=max.value='';combined=true;selected=root;tree();show()}
+ el('#rkReset').onclick=()=>{
+  comparison.clear()
+  filters.querySelectorAll('select').forEach(s=>s.selectedIndex=0)
+  query.value=min.value=max.value=''
+  order.value='accuracy'
+  descending=true
+  combined=true
+  selected=root
+  closed.clear()
+  for(const node of root.children.values())delete node.visited
+  menuOpen(false)
+  menu.scrollTop=0
+  filters.hidden=true
+  el('#rkToggle').setAttribute('aria-expanded','false')
+  tree()
+  show()
+ }
  for(const control of [query,min,max,...filters.querySelectorAll('select:not(#sortBy)')])control.oninput=show
  tree();show()
  }catch(e){host.textContent=t('랭킹을 불러오지 못했습니다.','Could not load rankings.')+' '+String(e)}

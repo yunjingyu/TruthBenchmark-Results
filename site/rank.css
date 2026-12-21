@@ -56,7 +56,7 @@ dialog.rankDialog[open]{display:flex;flex-direction:column}
 .tbRanks .rkBounds{margin-top:10px}
 .tbRanks .rkBounds label{gap:7px;flex-direction:row}
 .tbRanks .rkBounds input{width:100px;text-align:right}
-.tbRanks #rkReset{margin-left:auto}
+.tbRanks #rkReset{color:#d8f8f3;border-color:#6c9994;flex:none}
 .tbRanks #rkPanel:not(:empty){margin:12px 2%;color:#ffd784}
 .tbRanks .rkEmpty{text-align:center;padding:52px 6px;color:var(--muted)}
 .tbRanks .rkStamp{padding:3.8cqw 2% 1.3cqw;text-align:right;font-size:clamp(11px,.95cqw,14px);color:#81a39d}
