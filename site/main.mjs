@@ -44,3 +44,22 @@ async function openBoard(entries,valid){
  try{frame.contentWindow.mountRanking(entries,ko)}catch(e){dialog.close();throw e}
 }
 rankings($('#app'),read,{t,openBoard})
+
+const originalMethod=$('#method').textContent
+let loaded=false
+async function changeSuite(){
+ const perf=location.hash==='#performance'
+ $('#app').hidden=perf
+ $('#perf').hidden=!perf
+ $('.rkPack').textContent=perf?'PERFORMANCE':'TRUTH 200'
+ $('#method').textContent=perf?t('평균 디코드와 초안 수락률은 대화·구조화 출력·산문 기준입니다. 측정 실패와 미측정 항목은 해당 순위에서 제외합니다.','Mean decode and acceptance cover conversation, structured output and prose. Failed and unmeasured metrics are unranked.'):originalMethod
+ $('#locale').hash=perf?'performance':'truth200'
+ document.querySelectorAll('#suites a').forEach(a=>a.setAttribute('aria-current',String(a.hash===(perf?'#performance':'#truth200'))))
+ if(perf&&!loaded){
+  loaded=true
+  try{await (await import('./performance.mjs')).performanceRanks($('#perf'),ko)}
+  catch(e){$('#perf').textContent=t('성능 기록을 불러오지 못했습니다.','Unable to load performance records.');loaded=false}
+ }
+}
+window.addEventListener('hashchange',changeSuite)
+changeSuite()

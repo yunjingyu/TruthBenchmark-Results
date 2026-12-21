@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>World rankings · Truth Benchmark</title>
  <link rel="stylesheet" href="rank.css?v=148">
- <link rel="stylesheet" href="web.css?v=148">
+ <link rel="stylesheet" href="web.css?v=148p">
 </head>
 <body>
  <main class="rankDialog">
@@ -15,7 +15,9 @@
    <a id="locale" href="?lang=ko" lang="ko">한국어</a>
    <a id="desktop" href="https://github.com/yunjingyu/TruthBenchmark">Desktop ↗</a>
   </header>
+  <nav id="suites"><a href="#truth200">Truth 200</a><a href="#performance">Truth Performance</a></nav>
   <div id="app"></div>
+  <div id="perf" hidden></div>
  </main>
  <footer>
   <p id="method">Model accuracy averages 200-question runs at the highest registered primary weight bit width. Switch to By quantization to inspect each pack.</p>
@@ -25,6 +27,6 @@
   <header><h2 id="reviewTitle">Truth 200</h2><button id="close" autofocus>×</button></header>
   <div id="board"></div>
  </dialog>
- <script type="module" src="main.mjs?v=148"></script>
+ <script type="module" src="main.mjs?v=148p"></script>
 </body>
 </html>
