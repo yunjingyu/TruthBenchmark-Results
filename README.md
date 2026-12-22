@@ -22,6 +22,10 @@ Your GitHub identity, selected public profile, settings, per-question metrics an
 
 ## Operations
 
-The default branch rebuilds Pages on submissions, withdrawals and daily refresh. A maintainer can exclude a run with the excluded label. The site starts empty. No example scores are seeded. GitHub rate limits and Pages caching apply.
+The default branch rebuilds Pages on submissions, withdrawals and daily refresh. Every build lists open issues again. Closing a submission or applying the excluded label removes it from the next build. Performance entries are processed separately.
+
+The collector reuses a previously validated summary from this site's published index only when the issue number, author ID, creation time, Gist ID, pinned revision, payload hash and validation version still match. It rechecks new and changed submissions first. The daily build also checks up to eight of the oldest verified Gists. Duplicate handling, parent checks and peer comparisons run again in issue order. Bump the validator version in collect.mjs when an incompatible validation change requires new checks.
+
+A transient Gist read error leaves the affected submission pending for the next build. An unchanged summary stays visible during a failed audit. A missing Gist or invalid report fails verification. If the issue list or previous index is unavailable, the build stops before replacing the live site. Check the Actions log for individual issue warnings and the verified, rejected, reused and deferred counts. After a rate limit resets, use **Validate and publish → Run workflow** to retry pending submissions without resubmitting them.
 
 MIT · BaireDon
