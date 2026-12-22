@@ -1,4 +1,5 @@
-import {rankings} from './rank.mjs?v=1413'
+import {PACK,CHALLENGE,scopeRecords,packLength} from './format.mjs?v=151'
+import {rankings} from './rank.mjs?v=151'
 
 const $=s=>document.querySelector(s)
 const preference=new URLSearchParams(location.search).get('lang')
@@ -12,7 +13,7 @@ if(ko){
  $('#locale').lang='en'
  $('#locale').href='?lang=en'
  $('#desktop').textContent='데스크톱 앱 ↗'
- $('#method').textContent='모델 통합 정답률은 주 가중치의 최고 비트가 같은 200문항 기록의 평균입니다. 양자화별 보기에서는 개별 팩을 확인할 수 있습니다.'
+ $('#method').textContent='모델 통합 정답률은 주 가중치의 최고 비트가 같은 선택 문제집 완주 기록의 평균입니다. 양자화별 보기에서는 개별 팩을 확인할 수 있습니다.'
  $('#privacy').textContent='집계 방식 및 공개 범위 ↗'
 }
 
@@ -27,7 +28,7 @@ const dialog=$('#review'),box=$('#board')
 $('#close').ariaLabel=t('닫기','Close')
 $('#close').onclick=()=>dialog.close()
 
-async function openBoard(entries,valid){
+async function openBoard(entries,valid,index){
  if(!valid())return
  const frame=document.createElement('iframe')
  frame.title=$('#reviewTitle').textContent=t('벤치 대시보드','Benchmark dashboard')
@@ -35,20 +36,51 @@ async function openBoard(entries,valid){
   frame.onload=()=>frame.contentWindow.mountRanking?resolve():reject(Error('Dashboard unavailable'))
   frame.onerror=reject
  })
- frame.src='./dashboard.html?v=mobile1'
+ frame.src='./dashboard.html?v=151'
  box.replaceChildren(frame)
  await ready
  if(!valid()){frame.remove();return}
  dialog.onclose=()=>{frame.contentWindow?.disposeRanking?.();box.replaceChildren()}
  dialog.showModal()
- try{frame.contentWindow.mountRanking(entries,ko)}catch(e){dialog.close();throw e}
+ try{frame.contentWindow.mountRanking(entries,ko,index)}catch(e){dialog.close();throw e}
 }
-rankings($('#app'),read,{t,openBoard})
+const packs=$('#pack'),parts=$('#part')
+packs.ariaLabel=t('문제집','Question pack')
+parts.ariaLabel=t('영역','Section')
+const query=new URLSearchParams(location.search)
+if(query.get('pack')==='challenge')packs.value='challenge'
+function choosePack(index=-1){
+ const hash=packs.value==='challenge'?CHALLENGE:PACK
+ const categories=hash===PACK?[t('수학','Math'),t('코딩','Coding'),t('과학 추론','Science'),t('지시 이행','Instructions')]:
+  [t('툴 호출','Tool calls'),t('상황 추론','Situations'),t('지시 이행','Instructions'),t('코딩','Coding')]
+ parts.replaceChildren(new Option(t('전체','All')+' · '+packLength(hash),'-1'),
+  ...categories.map((label,i)=>new Option(label+' · '+(hash===PACK?50:i===3?30:40),String(i))))
+ parts.value=String([0,1,2,3].includes(index)?index:-1)
+ parts.onchange=()=>{
+  const index=Number(parts.value)
+  const host=document.createElement('div')
+  host.id='app'
+  $('#app').replaceWith(host)
+  const url=new URL(location.href)
+  url.searchParams.set('pack',packs.value)
+  if(index<0)url.searchParams.delete('section')
+  else url.searchParams.set('section',index)
+  history.replaceState(null,'',url)
+  url.searchParams.set('lang',t('en','ko'))
+  $('#locale').href=url.href
+  rankings(host,async id=>id==='rankings'?scopeRecords(await read(id),hash,index):read(id),
+   {t,section:index<0?null:{index},openBoard:(entries,valid)=>openBoard(entries,()=>host.isConnected&&valid(),index)})
+ }
+ parts.onchange()
+}
+packs.onchange=()=>choosePack()
+choosePack(Number(query.get('section')??-1))
 
 const originalMethod=$('#method').textContent
 let loaded=false
 async function changeSuite(){
  const perf=location.hash==='#performance'
+ $('#scope').hidden=perf
  $('#app').hidden=perf
  $('#perf').hidden=!perf
  $('.rkBrand').lastChild.textContent=perf?'Truth Performance':'Truth Benchmark'
@@ -57,7 +89,7 @@ async function changeSuite(){
  document.querySelectorAll('#suites a').forEach(a=>a.setAttribute('aria-current',String(a.hash===(perf?'#performance':'#truth200'))))
  if(perf&&!loaded){
   loaded=true
-  try{await (await import('./performance.mjs?v=1413')).performanceRanks($('#perf'),ko,async()=>{const res=await fetch('./performance.json',{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()})}
+  try{await (await import('./performance.mjs?v=151')).performanceRanks($('#perf'),ko,async()=>{const res=await fetch('./performance.json',{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()})}
   catch(e){$('#perf').textContent=t('성능 기록을 불러오지 못했습니다.','Unable to load performance records.');loaded=false}
  }
 }

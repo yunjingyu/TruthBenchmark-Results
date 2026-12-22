@@ -217,3 +217,8 @@ body:has(#review[open]){overflow:hidden}
  #board{flex:1;min-height:0}
  #board iframe{height:100%}
 }
+
+#scope:not([hidden]){display:flex;gap:10px;padding:12px 2% 0;flex-wrap:wrap;background:#031b19}
+#scope select{box-sizing:border-box;min-width:0;background:#082d29;color:#e2fff9;font:inherit;font-size:15px;font-weight:650;border:1px solid #467c77;border-radius:8px;padding:9px 12px;cursor:pointer}
+#scope select:focus-visible{outline:2px solid #2ae8cd}
+@media(max-width:570px){#scope:not([hidden]){display:grid;grid-template-columns:1.25fr 1fr;gap:6px;padding:10px 3% 0}#scope select{padding:9px 3px;font-size:13px;width:100%}}

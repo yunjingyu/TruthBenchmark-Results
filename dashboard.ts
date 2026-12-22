@@ -8,33 +8,39 @@ import {publicAttempts} from 'app/src/community'
 import {language,dialog,esc,t} from 'app/src/ui'
 import {compareAnswers} from 'app/src/compare'
 import {compareTokens} from 'app/src/tokenCompare'
-import {PACK} from 'app/src/community/format.mjs'
+import {projectAttempts} from 'app/src/packScope'
+import challenge from './challenge-titles.json'
+import {PACK,CHALLENGE,sectionIndex} from 'app/src/community/format.mjs'
 import titles from 'app/scripts/topics.json'
 const topics=Object.entries(titles)
 topics.splice(100,0,...Array.from({length:50},(_,i)=>['reason-'+i,['GPQA Diamond · #'+(i+1),'GPQA Diamond · #'+(i+1)]]))
-const questions={hash:PACK,items:topics.map(([id,[ko,en]],i)=>{
+const truth={hash:PACK,items:topics.map(([id,[ko,en]],i)=>{
  const category=['math','code','reason','ifeval'][Math.floor(i/50)]
  const source_id=id.split('-').pop()
  return {id,ko,en,category,source_id,platform:/^\d+$/.test(source_id)?'leetcode':'atcoder',prompt:'',source:'Truth 200'}
 })}
-if(questions.items.length!==200)throw Error('Incomplete Truth 200 index')
+if(truth.items.length!==200||challenge.length!==150)throw Error('Incomplete Truth 200 index')
 
 let board
 window.disposeRanking=()=>board?.dispose()
-window.mountRanking=(entries,ko)=>{
+window.mountRanking=(entries,ko,index=-1)=>{
  language(ko)
- const hash=PACK
+ const hash=entries[0].record.header.pack
+ if(hash!==PACK&&hash!==CHALLENGE)throw Error('Unknown question pack')
+ const items=hash===PACK?truth.items:challenge
+ const indexes=items.map((_,i)=>i).filter(i=>index<0||sectionIndex(hash,i)===index)
+ const questions={hash,items:indexes.map(i=>({...items[i],original_index:i}))}
  if(entries.some(e=>e.record.header.pack!==hash))throw Error('Wrong question pack')
  const names:string[]=boardLabels(entries.map(e=>e.record.header.profile))
  const lines=entries.map((entry,i)=>{
   const {issue,header:h}=entry.record
   const label=names[i]+(names.indexOf(names[i])!==names.lastIndexOf(names[i])?' #'+issue:'')
-  return group({id:'community-'+issue,label,model:displayModelName(h.profile),created:0,pack:hash,mode:h.mode,settings:h.settings,imported:true},publicAttempts(entry).map(a=>{if(a.published)delete a.published.regrade;return a}),200)
+  return group({id:'community-'+issue,label,model:displayModelName(h.profile),created:0,pack:hash,mode:h.mode,settings:h.settings,imported:true},projectAttempts(publicAttempts(entry),indexes).map(a=>{if(a.published)delete a.published.regrade;return a}),indexes.length)
  })
 
  const mode=lines.map(l=>l.run.mode).reduce((a,b)=>a.count>=b.count?a:b)
  board=new Board(questions,lines,mode)
- board.pos=200
+ board.pos=indexes.length
  board.mount()
  const $=id=>document.getElementById(id)
  $('export').style.display='none'
@@ -42,12 +48,11 @@ window.mountRanking=(entries,ko)=>{
  if(lines.some(l=>l.run.mode.need!==mode.need||l.run.mode.count!==mode.count))$('mode').selectedOptions[0].textContent=t('기록별 기준','Per run')
  $('tokensCompare').onclick=()=>compareTokens(board)
  $('compare').onclick=()=>compareAnswers(board)
- $('params').onclick=()=>dialog(t('실행 설정','Settings'),'<div class="padded">'+entries.map(({record:r})=>'<h3>#'+r.issue+' · '+esc(displayModelName(r.header.profile))+'</h3><pre>'+esc(JSON.stringify(r.header,null,2))+'</pre><button data-save="'+r.issue+'">'+t('설정 다운로드','Download settings')+'</button>').join('')+'</div>')
- $('modal').onclick=e=>{
- const id=e.target.closest('[data-save]')?.dataset.save
- if(!id)return
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify(entries.find(e=>e.record.issue===+id).record.header,null,2)],{type:'application/json'}))
- a.download='Truth-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
- }
+ $('params').onclick=()=>dialog(t('실행 설정','Settings'),'<div class="padded">'+entries.map(({record:r})=>{
+  const {profile:p,settings:s,mode}=r.header
+  const fields=[['GPU',p.hardware?.gpu],[t('엔진','Engine'),p.engine],[t('평가 모드','Mode'),mode.kind],
+    [t('동시 요청','Concurrent requests'),s.concurrency],['Temperature',s.temperature],['Top-P',s.top_p],
+    ['Top-K',s.extra?.top_k],['Seed',s.seed],['Max tokens',hash===CHALLENGE?t('문항별 권장량 × 4','4 × recommended per question'):s.max_tokens]]
+  return '<h3>#'+r.issue+' · '+esc(displayModelName(p))+'</h3>'+fields.filter(([,v])=>v!=null).map(([k,v])=>'<p>'+k+'　'+esc(String(v))+'</p>').join('')
+ }).join('')+'</div>')
 }
