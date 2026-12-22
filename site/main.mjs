@@ -1,4 +1,4 @@
-import {rankings} from './rank.mjs?v=1410'
+import {rankings} from './rank.mjs?v=1413'
 
 const $=s=>document.querySelector(s)
 const preference=new URLSearchParams(location.search).get('lang')
@@ -57,7 +57,7 @@ async function changeSuite(){
  document.querySelectorAll('#suites a').forEach(a=>a.setAttribute('aria-current',String(a.hash===(perf?'#performance':'#truth200'))))
  if(perf&&!loaded){
   loaded=true
-  try{await (await import('./performance.mjs?v=149')).performanceRanks($('#perf'),ko,async()=>{const res=await fetch('./performance.json',{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()})}
+  try{await (await import('./performance.mjs?v=1413')).performanceRanks($('#perf'),ko,async()=>{const res=await fetch('./performance.json',{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()})}
   catch(e){$('#perf').textContent=t('성능 기록을 불러오지 못했습니다.','Unable to load performance records.');loaded=false}
  }
 }
