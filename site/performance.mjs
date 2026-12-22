@@ -13,7 +13,7 @@ export function lengthGauge(chars,active,ko){
  }).join('')
  return '<div class="pfprogress" style="--risk:'+color+'"><small>'+count+extra+'</small><div class="pfled" style="--target:'+100/scale+'%">'+cells+'</div><b>'+percent+'%</b></div>'
 }
-import {rankings} from './rank.mjs?v=151'
+import {rankings} from './rank.mjs?v=151b'
 export async function performanceRanks(host,ko,load){
  const t=(a,b)=>ko?a:b,n=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
  const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
