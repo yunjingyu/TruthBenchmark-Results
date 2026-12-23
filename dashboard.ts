@@ -1,4 +1,4 @@
-import {rankingIdentity,displayModelName} from 'app/src/community/rank.mjs'
+import {rankingIdentity,displayModelName,inferenceFields,environmentFields} from 'app/src/community/rank.mjs'
 
 import 'app/src/style.css'
 import 'app/src/workbench.css'
@@ -49,8 +49,7 @@ window.mountRanking=(entries,ko,index=-1)=>{
  $('compare').onclick=()=>compareAnswers(board)
  $('params').onclick=()=>dialog(t('실행 설정','Settings'),'<div class="padded">'+entries.map(({record:r})=>{
   const {profile:p,settings:s,mode}=r.header
-  const fields=[[t('추론 강도','Reasoning effort'),s.extra?.reasoning_effort??t('미기록','Not recorded')],
-    [t('생각 모드','Thinking'),s.extra?.chat_template_kwargs?.enable_thinking==null?t('미기록','Not recorded'):s.extra.chat_template_kwargs.enable_thinking?t('켜짐','On'):t('꺼짐','Off')],['GPU',p.hardware?.gpu],[t('엔진','Engine'),p.engine],[t('평가 모드','Mode'),mode.kind],
+  const fields=[...inferenceFields(s,p,t,r),...environmentFields(p,t),[t('평가 모드','Mode'),mode.kind],
     [t('동시 요청','Concurrent requests'),s.concurrency],['Temperature',s.temperature],['Top-P',s.top_p],
     ['Top-K',s.extra?.top_k],['Seed',s.seed],['Max tokens',hash===CHALLENGE?t('문항별 권장량 × 4','4 × recommended per question'):s.max_tokens]]
   return '<h3>'+esc(rankingIdentity(r,t).label)+'</h3>'+fields.filter(([,v])=>v!=null).map(([k,v])=>'<p>'+k+'　'+esc(String(v))+'</p>').join('')

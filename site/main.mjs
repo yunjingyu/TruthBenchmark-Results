@@ -1,5 +1,5 @@
-import {PACK,CHALLENGE,scopeRecords,packLength} from './format.mjs?v=157'
-import {rankings} from './rank.mjs?v=158'
+import {PACK,CHALLENGE,scopeRecords,packLength} from './format.mjs?v=159'
+import {rankings} from './rank.mjs?v=159'
 
 const $=s=>document.querySelector(s)
 const preference=new URLSearchParams(location.search).get('lang')
@@ -36,7 +36,7 @@ async function openBoard(entries,valid,index){
   frame.onload=()=>frame.contentWindow.mountRanking?resolve():reject(Error('Dashboard unavailable'))
   frame.onerror=reject
  })
- frame.src='./dashboard.html?v=158'
+ frame.src='./dashboard.html?v=159'
  box.replaceChildren(frame)
  await ready
  if(!valid()){frame.remove();return}
@@ -89,7 +89,7 @@ async function changeSuite(){
  document.querySelectorAll('#suites a').forEach(a=>a.setAttribute('aria-current',String(a.hash===(perf?'#performance':'#truth200'))))
  if(perf&&!loaded){
   loaded=true
-  try{await (await import('./performance.mjs?v=158')).performanceRanks($('#perf'),ko,async()=>{const res=await fetch('./performance.json',{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()})}
+  try{await (await import('./performance.mjs?v=159')).performanceRanks($('#perf'),ko,async()=>{const res=await fetch('./performance.json',{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()})}
   catch(e){$('#perf').textContent=t('성능 기록을 불러오지 못했습니다.','Unable to load performance records.');loaded=false}
  }
 }
