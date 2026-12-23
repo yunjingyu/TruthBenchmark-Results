@@ -13,7 +13,7 @@ export function lengthGauge(chars,active,ko){
  }).join('')
  return '<div class="pfprogress" style="--risk:'+color+'"><small>'+count+extra+'</small><div class="pfled" style="--target:'+100/scale+'%">'+cells+'</div><b>'+percent+'%</b></div>'
 }
-import {rankings} from './rank.mjs?v=157'
+import {rankings} from './rank.mjs?v=158'
 export async function performanceRanks(host,ko,load){
  const t=(a,b)=>ko?a:b,n=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
  const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -56,7 +56,7 @@ export async function performanceRanks(host,ko,load){
     ${Object.entries(r.sampling||{}).map(([j,[temp,p,cap,top]])=>'<div>'+esc(full(j)+'　T '+temp+' · Top-P '+p+(top?' · Top-K '+top:'')+' · Max '+cap)+'</div>').join('')}</section>`
  function view(list){
   if(list.length===1)return details(list[0],k=>value(list[0],k))
-  const head=list.map(r=>'<th>'+esc(r.model)+'<br>'+esc([r.quant,r.gpu,r.draft,r.user].join(' · '))+' #'+r.issue+'</th>').join('')
+  const head=list.map(r=>'<th>'+esc(r.model)+'<br>'+esc([r.quant,r.gpu,r.draft,'@'+r.user,r.original?'#'+r.original:r.date].filter(Boolean).join(' · '))+'</th>').join('')
   return '<div class="speedCompare"><table><thead><tr><th></th>'+head+'</tr></thead><tbody>'+[...metrics,...cc.map(k=>'each'+k.slice(1))].map(k=>{
    const vals=list.map(r=>r[k]).filter(Number.isFinite)
    if(!vals.length)return ''
