@@ -1,5 +1,5 @@
-import {PACK,CHALLENGE,scopeRecords,packLength} from './format.mjs?v=156'
-import {rankings} from './rank.mjs?v=156'
+import {PACK,CHALLENGE,scopeRecords,packLength} from './format.mjs?v=157'
+import {rankings} from './rank.mjs?v=157'
 
 const $=s=>document.querySelector(s)
 const preference=new URLSearchParams(location.search).get('lang')
@@ -13,7 +13,7 @@ if(ko){
  $('#locale').lang='en'
  $('#locale').href='?lang=en'
  $('#desktop').textContent='데스크톱 앱 ↗'
- $('#method').textContent='메인 모델마다 정렬 기준에 맞는 첫 번째 원본 구성을 표시합니다. 원본이 없으면 파생판을 표시합니다. 정답률은 해당 구성에서 주 가중치가 최고 비트인 완주 기록의 평균입니다.'
+ $('#method').textContent='각 모델의 내부 1위가 대표로 표시됩니다. 동점은 공동 순위이며 최고 비트 평균 정답률은 하위 순위에서 확인할 수 있습니다.'
  $('#privacy').textContent='집계 방식 및 공개 범위 ↗'
 }
 
@@ -36,7 +36,7 @@ async function openBoard(entries,valid,index){
   frame.onload=()=>frame.contentWindow.mountRanking?resolve():reject(Error('Dashboard unavailable'))
   frame.onerror=reject
  })
- frame.src='./dashboard.html?v=156'
+ frame.src='./dashboard.html?v=157'
  box.replaceChildren(frame)
  await ready
  if(!valid()){frame.remove();return}
@@ -89,7 +89,7 @@ async function changeSuite(){
  document.querySelectorAll('#suites a').forEach(a=>a.setAttribute('aria-current',String(a.hash===(perf?'#performance':'#truth200'))))
  if(perf&&!loaded){
   loaded=true
-  try{await (await import('./performance.mjs?v=156')).performanceRanks($('#perf'),ko,async()=>{const res=await fetch('./performance.json',{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()})}
+  try{await (await import('./performance.mjs?v=157')).performanceRanks($('#perf'),ko,async()=>{const res=await fetch('./performance.json',{cache:'no-cache'});if(!res.ok)throw Error(res.status);return res.json()})}
   catch(e){$('#perf').textContent=t('성능 기록을 불러오지 못했습니다.','Unable to load performance records.');loaded=false}
  }
 }

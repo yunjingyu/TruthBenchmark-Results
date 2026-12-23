@@ -87,8 +87,6 @@ body:has(#review[open]){overflow:hidden}
  :is(#app,#perf) .rkEntry[data-tier="line"] .rkGo{grid-column:2/4;grid-template-columns:1fr 32px 32px 100px}
  :is(#app,#perf) .rkFacts{grid-template-columns:minmax(0,1fr)}
  :is(#app,#perf) .rkFacts section{border:0;padding:9px}
- :is(#app,#perf) .rkRunHead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- :is(#app,#perf) .rkRunHead>div:first-child{grid-column:1/-1}
 }
 @media(max-width:450px){
  :is(#app,#perf) .rkEntry:not([data-tier="line"]) .rkGo{grid-template-columns:1fr 1fr;gap:3px 7px}
@@ -102,17 +100,13 @@ body:has(#review[open]){overflow:hidden}
 
 /* Keep the identity, score and controls in independent tracks. */
 :is(#app,#perf) .rkName{grid-template-columns:minmax(0,1fr)}
-:is(#app,#perf) :is(.rkTitle,.rkStats,.rkGauge,.rkAccuracy,.rkGo,.rkRunHead>div){min-width:0}
+:is(#app,#perf) :is(.rkTitle,.rkStats,.rkGauge,.rkAccuracy,.rkGo){min-width:0}
 :is(#app,#perf) .rkTitle strong{min-width:0;padding-right:.12em}
 :is(#app,#perf) .rkTitle b{flex:none}
 :is(#app,#perf) .rkStats span{max-width:100%;overflow-wrap:anywhere;white-space:normal}
 :is(#app,#perf) .rkRow[data-branch=true]{cursor:pointer}
 :is(#app,#perf) .rkGo .rkVariants{grid-column:span 2;color:var(--mint);border-color:#39cbb6}
 :is(#app,#perf) .rkVariants[aria-expanded=true] svg{transform:rotate(180deg)}
-:is(#app,#perf) .rkLeaf{margin:12px 0 0 6px;border-left:2px solid #297061;padding-left:14px;overflow-wrap:anywhere}
-:is(#app,#perf) .rkLeaf>strong{display:block;color:var(--mint);margin-bottom:6px}
-:is(#app,#perf) .rkRunHead{grid-template-columns:minmax(0,1fr) 10% 14% auto auto auto;gap:.7em;font-size:14px}
-:is(#app,#perf) .rkRunHead button{padding-inline:.6em}
 :is(#app,#perf) [data-pick][aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
 :is(#app,#perf) .rkDetails{font-size:14px;overflow-wrap:anywhere}
 :is(#app,#perf) .rkDetailHead strong{min-width:0}
@@ -140,10 +134,6 @@ body:has(#review[open]){overflow:hidden}
  :is(#app,#perf) .rkEntry:not([data-tier=line]) .rkGauge{height:.68cqw}
 }
 @container(max-width:1000px){
- :is(#app,#perf) .rkRunHead{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px}
- :is(#app,#perf) .rkRunHead>div:first-child{grid-column:1/-1}
- :is(#app,#perf) .rkRunHead>div:nth-child(3){grid-column:span 2}
- :is(#app,#perf) .rkRunHead button{font-size:11px;padding:0 .1em;gap:2px}
  :is(#app,#perf) .rkGo button{padding-inline:.12em;gap:.1em}
 }
 @container(max-width:780px){
@@ -151,10 +141,6 @@ body:has(#review[open]){overflow:hidden}
 }
 @container(max-width:510px){
  :is(#app,#perf) .rkEntry:not([data-tier=line]) .rkGo{grid-template-columns:repeat(2,minmax(0,1fr))}
- :is(#app,#perf) .rkRunHead{grid-template-columns:repeat(2,minmax(0,1fr))}
- :is(#app,#perf) .rkRunHead>div:nth-child(3){grid-column:auto}
- :is(#app,#perf) .rkRunHead .rkConfig{grid-column:1/-1}
- :is(#app,#perf) .rkLeaf{padding-left:7px;margin-left:0}
 }
 :is(#app,#perf) .rkTop{grid-template-columns:minmax(0,1fr)}
 @container(max-width:780px){
