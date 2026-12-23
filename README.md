@@ -18,6 +18,8 @@ A Legacy badge identifies a previously completed run. The contributor supplies t
 
 ## Privacy
 
+[시스템 정보 수집 및 월드 랭킹 공개 안내](https://github.com/yunjingyu/TruthBenchmark/blob/main/docs/system-information.md) · [System information and public rankings](https://github.com/yunjingyu/TruthBenchmark/blob/main/docs/system-information.md#english)
+
 Your GitHub identity, selected public profile, settings, per-question metrics and any answers you choose to share are public. Close your issue to withdraw from the next ranking build. Public Gists and their histories are separate GitHub resources. Manage them in your GitHub account. Public copies may persist. Do not submit confidential content.
 
 ## Operations
