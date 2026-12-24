@@ -1,5 +1,5 @@
 import {PACK,CHALLENGE,scopeRecords,packLength} from './format.mjs?v=159'
-import {rankings} from './rank.mjs?v=159'
+import {rankings} from './rank.mjs?v=challenge-leaders'
 
 const $=s=>document.querySelector(s)
 const preference=new URLSearchParams(location.search).get('lang')
@@ -49,32 +49,49 @@ packs.ariaLabel=t('문제집','Question pack')
 parts.ariaLabel=t('영역','Section')
 const query=new URLSearchParams(location.search)
 if(query.get('pack')==='challenge')packs.value='challenge'
-function choosePack(index=-1){
+function choosePack(index){
  const hash=packs.value==='challenge'?CHALLENGE:PACK
  const categories=hash===PACK?[t('수학','Math'),t('코딩','Coding'),t('과학 추론','Science'),t('지시 이행','Instructions')]:
   [t('툴 호출','Tool calls'),t('상황 추론','Situations'),t('지시 이행','Instructions'),t('코딩','Coding')]
  parts.replaceChildren(new Option(t('전체','All')+' · '+packLength(hash),'-1'),
   ...categories.map((label,i)=>new Option(label+' · '+(hash===PACK?50:i===3?30:40),String(i))))
- parts.value=String([0,1,2,3].includes(index)?index:-1)
- parts.onchange=()=>{
+ const challenge=hash===CHALLENGE
+ const leaders=challenge?[t('전체 1등','Overall #1'),...categories.map(label=>label+t(' 1등',' #1'))]:null
+ parts.value=String([-1,0,1,2,3].includes(index)?index:challenge?3:-1)
+ let snapshot
+ function changeSection(focus=false){
   const index=Number(parts.value)
   const host=document.createElement('div')
   host.id='app'
+  host.hidden=location.hash==='#performance'
   $('#app').replaceWith(host)
   const url=new URL(location.href)
   url.searchParams.set('pack',packs.value)
-  if(index<0)url.searchParams.delete('section')
+  if(index<0&&!challenge)url.searchParams.delete('section')
   else url.searchParams.set('section',index)
   history.replaceState(null,'',url)
   url.searchParams.set('lang',t('en','ko'))
   $('#locale').href=url.href
-  rankings(host,async id=>id==='rankings'?scopeRecords(await read(id),hash,index):read(id),
-   {t,scope:hash,section:index<0?null:{index},openBoard:(entries,valid)=>openBoard(entries,()=>host.isConnected&&valid(),index)})
+  // All five rankings must use the same published set of submissions.
+  const readScoped=async id=>{
+   if(id!=='rankings')return read(id)
+   if(!challenge)return scopeRecords(await read(id),hash,index)
+   snapshot??=await read(id)
+   return scopeRecords(snapshot,hash,index)
+  }
+  const onLeader=next=>{
+   parts.value=String(next)
+   changeSection(true)
+  }
+  rankings(host,readScoped,{t,scope:hash,section:index<0?null:{index},leaders,onLeader,
+   openBoard:(entries,valid)=>openBoard(entries,()=>host.isConnected&&valid(),index)})
+   .then(()=>{if(focus&&host.isConnected)host.querySelector('[data-leader][aria-pressed=true]')?.focus({preventScroll:true})})
  }
- parts.onchange()
+ parts.onchange=()=>changeSection()
+ changeSection()
 }
 packs.onchange=()=>choosePack()
-choosePack(Number(query.get('section')??-1))
+choosePack(/^(?:-1|[0-3])$/.test(query.get('section'))?Number(query.get('section')):undefined)
 
 const originalMethod=$('#method').textContent
 let loaded=false
