@@ -48,7 +48,9 @@ const packs=$('#pack'),parts=$('#part')
 packs.ariaLabel=t('문제집','Question pack')
 parts.ariaLabel=t('영역','Section')
 const query=new URLSearchParams(location.search)
-if(query.get('pack')==='challenge')packs.value='challenge'
+const requestedPack=query.get('pack')
+if(requestedPack==='truth200'||requestedPack==='challenge')packs.value=requestedPack
+else if(!requestedPack&&(location.hash==='#truth200'||query.has('section')))packs.value='truth200'
 function choosePack(index){
  const hash=packs.value==='challenge'?CHALLENGE:PACK
  const categories=hash===PACK?[t('수학','Math'),t('코딩','Coding'),t('과학 추론','Science'),t('지시 이행','Instructions')]:
